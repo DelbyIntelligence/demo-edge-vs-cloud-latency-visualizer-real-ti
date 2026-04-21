@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/demo-edge-vs-cloud-latency-visualizer-real-ti/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive visualization showing why autonomous vehicles need edge computing. Compare cloud vs edge processing latency in real-time 3D simulation." />
+    <meta name="keywords" content="edge computing, autonomous vehicles, latency, cloud processing, real-time AI, physical AI, sensor fusion" />
+    <meta property="og:title" content="Edge vs Cloud Latency Visualizer - Physical AI Decision Making" />
+    <meta property="og:description" content="See why milliseconds matter: Interactive 3D simulation of autonomous vehicle decision making with edge vs cloud processing" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Edge vs Cloud Latency Visualizer" />
+    <meta name="twitter:description" content="Physical AI needs sub-10ms decisions. The cloud needs 50-200ms. Interactive demo showing why autonomous vehicles can't wait for the cloud." />
+    <title>Edge vs Cloud Latency Visualizer | Delby AI</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #0a0e1a;
+      }
+
+      #loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: #0a0e1a;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: #00d4ff;
+        font-family: monospace;
+        z-index: 9999;
+      }
+
+      #loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(0, 212, 255, 0.2);
+        border-top-color: #00d4ff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      #loading-text {
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+
+      #loading-subtext {
+        font-size: 12px;
+        color: #808080;
+      }
+    </style>
+    <script type="module" crossorigin src="/demo-edge-vs-cloud-latency-visualizer-real-ti/assets/index-Cng5Wh0O.js"></script>
+    <link rel="modulepreload" crossorigin href="/demo-edge-vs-cloud-latency-visualizer-real-ti/assets/three-vendor-i5kCZp9X.js">
+    <link rel="stylesheet" crossorigin href="/demo-edge-vs-cloud-latency-visualizer-real-ti/assets/index-CL241Vag.css">
+  </head>
+  <body>
+    <div id="loading">
+      <div id="loading-spinner"></div>
+      <div id="loading-text">Loading Edge vs Cloud Simulator...</div>
+      <div id="loading-subtext">Initializing physics engine and 3D scene</div>
+    </div>
+    <div id="root"></div>
+    <script>
+      // Remove loading screen when app is ready
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const loading = document.getElementById('loading');
+          if (loading) {
+            loading.style.opacity = '0';
+            loading.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => loading.remove(), 500);
+          }
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>
